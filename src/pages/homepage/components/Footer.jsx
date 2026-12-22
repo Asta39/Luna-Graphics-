@@ -1,16 +1,11 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import Icon from '../../../components/AppIcon';
 
 import logoImage from '../../../assets/luna-logo2.png';
 
 const Footer = () => {
-  const navigate = useNavigate();
   const currentYear = new Date().getFullYear();
-
-  const handleNavigation = (path) => {
-    navigate(path);
-  };
 
   const handleWhatsAppClick = () => {
     const phoneNumber = '+254791159618';
@@ -38,9 +33,13 @@ const Footer = () => {
   const exploreLinks = [
     { label: 'Shop', path: '/' },
     { label: 'Corporate', path: '/corporate-services' },
+    { label: 'Corporate branding', path: '/corporate/corporate-branding' },
+    { label: 'Events and exhibitions', path: '/corporate/events-exhibitions' },
     { label: 'Gallery', path: '/gallery' },
+    { label: 'About', path: '/about' },
     { label: 'Our team', path: '/team' },
     { label: 'Careers', path: '/careers' },
+    { label: 'FAQ', path: '/faq' },
     { label: 'Contact', path: '/contact' },
   ];
 
@@ -51,6 +50,7 @@ const Footer = () => {
     { label: 'DTF printing', path: '/services/dtf-printing' },
     { label: 'CNC cutting', path: '/services/cnc-cutting' },
     { label: 'Laser cutting', path: '/services/laser-cutting' },
+    { label: 'Plotting', path: '/services/plotting' },
   ];
 
   const socials = [
@@ -76,13 +76,13 @@ const Footer = () => {
         <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
           {/* Brand */}
           <div>
-            <button onClick={() => handleNavigation('/')} className="flex items-center gap-3" aria-label="Luna Graphics home">
+            <Link to="/" className="flex items-center gap-3" aria-label="Luna Graphics home">
               <img src={logoImage} alt="" className="w-11 h-11 rounded-xl object-cover" />
               <span className="flex flex-col leading-tight text-left">
                 <span className="text-lg font-semibold">Luna</span>
                 <span className="text-xs font-medium tracking-[0.2em] uppercase text-[#bf9b5f]">Graphics</span>
               </span>
-            </button>
+            </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/70">
               Printing, signage and branding from Kweria Road, Nairobi.
             </p>
@@ -106,7 +106,7 @@ const Footer = () => {
               <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#bf9b5f]">Explore</h3>
               <ul className="mt-3 space-y-2">
                 {exploreLinks.map((l) => (
-                  <li key={l.path}><button onClick={() => handleNavigation(l.path)} className={linkClass}>{l.label}</button></li>
+                  <li key={l.path}><Link to={l.path} className={linkClass}>{l.label}</Link></li>
                 ))}
               </ul>
             </nav>
@@ -114,7 +114,7 @@ const Footer = () => {
               <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#bf9b5f]">Services</h3>
               <ul className="mt-3 space-y-2">
                 {serviceLinks.map((l) => (
-                  <li key={l.path}><button onClick={() => handleNavigation(l.path)} className={linkClass}>{l.label}</button></li>
+                  <li key={l.path}><Link to={l.path} className={linkClass}>{l.label}</Link></li>
                 ))}
               </ul>
             </nav>
@@ -176,9 +176,9 @@ const Footer = () => {
             <a href="https://evoqstudioke.com" target="_blank" rel="noopener noreferrer" className="text-white/80 hover:text-white">EVOQ STUDIO</a>
           </p>
           <div className="flex flex-wrap gap-x-4 gap-y-2">
-            <button onClick={() => navigate('/privacy-policy')} className="hover:text-white">Privacy</button>
-            <button onClick={() => navigate('/terms-of-service')} className="hover:text-white">Terms</button>
-            <button onClick={() => navigate('/corporate-terms')} className="hover:text-white">Corporate terms</button>
+            <Link to="/privacy-policy" className="hover:text-white">Privacy</Link>
+            <Link to="/terms-of-service" className="hover:text-white">Terms</Link>
+            <Link to="/corporate-terms" className="hover:text-white">Corporate terms</Link>
             <button onClick={openCookieSettings} className="hover:text-white">Cookie settings</button>
           </div>
         </div>

@@ -1,11 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import Icon from '../../../components/AppIcon';
 import { useCart } from '../../../context/CartContext';
 
 const ProductCard = ({ product, onInquire, viewMode = 'grid' }) => {
-  const navigate = useNavigate();
   const { addItem, canAddToCart, formatPrice } = useCart();
 
   // Get the first image from images array, or fallback to image property
@@ -13,9 +12,12 @@ const ProductCard = ({ product, onInquire, viewMode = 'grid' }) => {
     ? product.images[0] 
     : product.image;
 
-  const handleCardClick = () => {
-    navigate(`/shop/product/${product.id}`);
-  };
+  // The product name is the link and stretches over the whole card
+  const productLink = (
+    <Link to={`/shop/product/${product.id}`} className="after:absolute after:inset-0">
+      {product.name}
+    </Link>
+  );
 
   const handleInquireClick = (e) => {
     e.stopPropagation();
@@ -53,8 +55,7 @@ const ProductCard = ({ product, onInquire, viewMode = 'grid' }) => {
         viewport={{ once: true }}
         whileTap={{ scale: 0.99 }}
         transition={{ type: 'spring', bounce: 0, duration: 0.35 }}
-        className="group relative bg-white rounded-2xl overflow-hidden cursor-pointer flex items-stretch"
-        onClick={handleCardClick}
+        className="group relative bg-white rounded-2xl overflow-hidden flex items-stretch"
       >
         <div className="relative w-28 sm:w-40 flex-shrink-0 self-stretch bg-gray-50 overflow-hidden" style={{ minHeight: '7rem' }}>
           <img
@@ -76,7 +77,7 @@ const ProductCard = ({ product, onInquire, viewMode = 'grid' }) => {
         <div className="flex-1 min-w-0 p-3 sm:p-4 flex flex-col">
           <p className="text-xs text-gray-500 truncate">{product.subcategory}</p>
           <h3 className="mt-0.5 text-sm sm:text-base font-semibold text-gray-900 leading-snug line-clamp-2">
-            {product.name}
+            {productLink}
           </h3>
           <div className="hidden sm:block mt-1"><p className="text-sm text-gray-500 line-clamp-2">{product.description}</p></div>
 
@@ -99,7 +100,7 @@ const ProductCard = ({ product, onInquire, viewMode = 'grid' }) => {
                 type="button"
                 onClick={handleAddToCart}
                 aria-label={added ? `${product.name} added to cart` : `Add ${product.name} to cart`}
-                className={`press flex-shrink-0 w-11 h-11 rounded-full flex items-center justify-center text-white ${
+                className={`press relative z-10 flex-shrink-0 w-11 h-11 rounded-full flex items-center justify-center text-white ${
                   added ? 'bg-gray-900' : 'bg-emerald-600 hover:bg-emerald-700'
                 }`}
               >
@@ -110,7 +111,7 @@ const ProductCard = ({ product, onInquire, viewMode = 'grid' }) => {
                 type="button"
                 onClick={handleInquireClick}
                 aria-label={`Ask for a quote on ${product.name}`}
-                className="press flex-shrink-0 h-11 px-4 rounded-full flex items-center justify-center bg-gray-100 hover:bg-gray-200 text-gray-900 text-sm font-semibold"
+                className="press relative z-10 flex-shrink-0 h-11 px-4 rounded-full flex items-center justify-center bg-gray-100 hover:bg-gray-200 text-gray-900 text-sm font-semibold"
               >
                 Quote
               </button>
@@ -132,8 +133,7 @@ const ProductCard = ({ product, onInquire, viewMode = 'grid' }) => {
       viewport={{ once: true }}
       whileTap={{ scale: 0.98 }}
       transition={{ type: 'spring', bounce: 0, duration: 0.35 }}
-      className="group relative bg-white rounded-2xl overflow-hidden cursor-pointer flex flex-col h-full"
-      onClick={handleCardClick}
+      className="group relative bg-white rounded-2xl overflow-hidden flex flex-col h-full"
     >
       <div className="relative flex-shrink-0 bg-gray-50 overflow-hidden" style={{ aspectRatio: '1 / 1' }}>
         <img
@@ -155,7 +155,7 @@ const ProductCard = ({ product, onInquire, viewMode = 'grid' }) => {
       <div className="flex flex-col flex-1 p-3 sm:p-4">
         <p className="text-xs text-gray-500 truncate">{product.subcategory}</p>
         <h3 className="mt-0.5 text-sm sm:text-[15px] font-semibold text-gray-900 leading-snug line-clamp-2 min-h-[2.6em]">
-          {product.name}
+          {productLink}
         </h3>
 
         <div className="mt-auto pt-3 flex items-end justify-between gap-2">
@@ -182,7 +182,7 @@ const ProductCard = ({ product, onInquire, viewMode = 'grid' }) => {
               type="button"
               onClick={handleAddToCart}
               aria-label={added ? `${product.name} added to cart` : `Add ${product.name} to cart`}
-              className={`press flex-shrink-0 w-11 h-11 rounded-full flex items-center justify-center text-white ${
+              className={`press relative z-10 flex-shrink-0 w-11 h-11 rounded-full flex items-center justify-center text-white ${
                 added ? 'bg-gray-900' : 'bg-emerald-600 hover:bg-emerald-700'
               }`}
             >
@@ -193,7 +193,7 @@ const ProductCard = ({ product, onInquire, viewMode = 'grid' }) => {
               type="button"
               onClick={handleInquireClick}
               aria-label={`Ask for a quote on ${product.name}`}
-              className="press flex-shrink-0 h-11 px-4 rounded-full flex items-center justify-center bg-gray-100 hover:bg-gray-200 text-gray-900 text-sm font-semibold"
+              className="press relative z-10 flex-shrink-0 h-11 px-4 rounded-full flex items-center justify-center bg-gray-100 hover:bg-gray-200 text-gray-900 text-sm font-semibold"
             >
               Quote
             </button>

@@ -378,7 +378,7 @@ export const services =
     path: "/services/laser-cutting",
     title: "Laser Cutting Nairobi",
     category: "Precision Laser Technology",
-    description: "Laser cutting and engraving services in Nairobi — wood, acrylic, leather, MDF, and glass. Intricate designs, personalised gifts, signage letters, and trophies. Fast turnaround. Luna Graphics Kenya.r, and fabric with precision and design complexity capabilities.",
+    description: "Laser cutting and engraving services in Nairobi — wood, acrylic, leather, MDF, and glass. Intricate designs, personalised gifts, signage letters, and trophies. Fast turnaround. Luna Graphics Kenya.",
     detailedDescription: `Our Laser Cutting Services highlight precision laser cutting technology for intricate designs and detailed fabrication to attract clients requiring high-accuracy cutting solutions. Using advanced laser technology, we deliver exceptional precision and detail for your most demanding projects.\n\nWhether you need prototypes, decorative elements, signage, or custom parts, our laser cutting machines handle the most intricate patterns and precise cuts with minimal material waste. From delicate jewelry components to architectural details, we transform your vector designs into reality with unmatched accuracy.\n\nOur experienced technicians work closely with you to optimize your designs for laser cutting, ensuring the best possible results while maintaining design integrity, meeting your timeline and budget requirements.`,
     heroImage: laserHeroImage,
     startingPrice: 600,

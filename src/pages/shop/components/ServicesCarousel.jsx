@@ -1,5 +1,5 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { services, getWhatsAppLink } from '../../../data/services.js';
 
 const SERVICE_ROUTES = {
@@ -24,9 +24,7 @@ const secondLarge = services[8]; // signage-solutions
 const small = [services[5], services[6], services[7], services[9]];
 
 const ServicesGrid = () => {
-  const navigate = useNavigate();
-
-  const go = (id) => navigate(SERVICE_ROUTES[id] || '/corporate-services');
+  const pathFor = (id) => SERVICE_ROUTES[id] || '/corporate-services';
   const wa = (e, service) => { e.stopPropagation(); window.open(getWhatsAppLink(service.name), '_blank'); };
 
   return (
@@ -46,8 +44,7 @@ const ServicesGrid = () => {
           {medium.map((service) => (
             <div
               key={service.id}
-              onClick={() => go(service.id)}
-              className="press relative rounded-2xl overflow-hidden cursor-pointer group"
+              className="press relative rounded-2xl overflow-hidden group"
             >
               <img
                 src={service.image}
@@ -56,11 +53,11 @@ const ServicesGrid = () => {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
               <div className="absolute inset-0 flex flex-col justify-end p-4">
-                <h3 className="text-sm lg:text-base font-bold text-white leading-tight mb-1">{service.name}</h3>
+                <h3 className="text-sm lg:text-base font-bold text-white leading-tight mb-1"><Link to={pathFor(service.id)} className="after:absolute after:inset-0">{service.name}</Link></h3>
                 <p className="text-xs text-gray-300 line-clamp-1 hidden lg:block">{service.shortDescription}</p>
                 <button
                   onClick={(e) => wa(e, service)}
-                  className="mt-2 self-start px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg transition-colors opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all duration-200"
+                  className="relative z-10 mt-2 self-start px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg transition-colors opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all duration-200"
                 >
                   Inquire
                 </button>
@@ -70,8 +67,7 @@ const ServicesGrid = () => {
 
           {/* HERO card — top-right (col 3-4, rows 1-2), diagonal to second large */}
           <div
-            onClick={() => go(hero.id)}
-            className="col-span-2 row-span-2 lg:col-start-3 lg:row-start-1 press relative rounded-2xl overflow-hidden cursor-pointer group"
+            className="col-span-2 row-span-2 lg:col-start-3 lg:row-start-1 press relative rounded-2xl overflow-hidden group"
           >
             <img
               src={hero.image}
@@ -81,29 +77,29 @@ const ServicesGrid = () => {
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
             <div className="absolute inset-0 flex flex-col justify-end p-6 lg:p-8">
               <span className="text-xs font-semibold text-emerald-400 uppercase tracking-widest mb-2">Featured</span>
-              <h3 className="text-2xl lg:text-3xl font-bold text-white mb-2 leading-tight">{hero.name}</h3>
+              <h3 className="text-2xl lg:text-3xl font-bold text-white mb-2 leading-tight"><Link to={pathFor(hero.id)} className="after:absolute after:inset-0">{hero.name}</Link></h3>
               <p className="text-sm text-gray-300 mb-4 line-clamp-2 max-w-xs">{hero.shortDescription}</p>
               <div className="flex gap-3">
                 <button
                   onClick={(e) => wa(e, hero)}
-                  className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl transition-colors"
+                  className="relative z-10 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl transition-colors"
                 >
                   Get Quote
                 </button>
-                <button
-                  onClick={(e) => { e.stopPropagation(); go(hero.id); }}
-                  className="px-5 py-2.5 bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white text-sm font-semibold rounded-xl border border-white/30 transition-colors"
+                <Link
+                  to={pathFor(hero.id)}
+                  aria-label={`Learn more about ${hero.name}`}
+                  className="relative z-10 px-5 py-2.5 bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white text-sm font-semibold rounded-xl border border-white/30 transition-colors"
                 >
                   Learn More
-                </button>
+                </Link>
               </div>
             </div>
           </div>
 
           {/* SECOND LARGE card — signage-solutions, bottom-left (diagonal to hero) */}
           <div
-            onClick={() => go(secondLarge.id)}
-            className="col-span-2 row-span-2 press relative rounded-2xl overflow-hidden cursor-pointer group"
+            className="col-span-2 row-span-2 press relative rounded-2xl overflow-hidden group"
           >
             <img
               src={secondLarge.image}
@@ -112,21 +108,22 @@ const ServicesGrid = () => {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
             <div className="absolute inset-0 flex flex-col justify-end p-6 lg:p-8">
-              <h3 className="text-2xl lg:text-3xl font-bold text-white mb-2 leading-tight">{secondLarge.name}</h3>
+              <h3 className="text-2xl lg:text-3xl font-bold text-white mb-2 leading-tight"><Link to={pathFor(secondLarge.id)} className="after:absolute after:inset-0">{secondLarge.name}</Link></h3>
               <p className="text-sm text-gray-300 mb-4 line-clamp-2 max-w-xs">{secondLarge.shortDescription}</p>
               <div className="flex gap-3">
                 <button
                   onClick={(e) => wa(e, secondLarge)}
-                  className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl transition-colors"
+                  className="relative z-10 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl transition-colors"
                 >
                   Get Quote
                 </button>
-                <button
-                  onClick={(e) => { e.stopPropagation(); go(secondLarge.id); }}
-                  className="px-5 py-2.5 bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white text-sm font-semibold rounded-xl border border-white/30 transition-colors"
+                <Link
+                  to={pathFor(secondLarge.id)}
+                  aria-label={`Learn more about ${secondLarge.name}`}
+                  className="relative z-10 px-5 py-2.5 bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white text-sm font-semibold rounded-xl border border-white/30 transition-colors"
                 >
                   Learn More
-                </button>
+                </Link>
               </div>
             </div>
           </div>
@@ -135,8 +132,7 @@ const ServicesGrid = () => {
           {small.map((service) => (
             <div
               key={service.id}
-              onClick={() => go(service.id)}
-              className="press relative rounded-2xl overflow-hidden cursor-pointer group"
+              className="press relative rounded-2xl overflow-hidden group"
             >
               <img
                 src={service.image}
@@ -145,10 +141,10 @@ const ServicesGrid = () => {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/5 to-transparent" />
               <div className="absolute inset-0 flex flex-col justify-end p-4">
-                <h3 className="text-sm font-bold text-white leading-tight">{service.name}</h3>
+                <h3 className="text-sm font-bold text-white leading-tight"><Link to={pathFor(service.id)} className="after:absolute after:inset-0">{service.name}</Link></h3>
                 <button
                   onClick={(e) => wa(e, service)}
-                  className="mt-1.5 self-start px-3 py-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all duration-200"
+                  className="relative z-10 mt-1.5 self-start px-3 py-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all duration-200"
                 >
                   Inquire
                 </button>
@@ -160,12 +156,12 @@ const ServicesGrid = () => {
 
         {/* Bottom CTA */}
         <div className="mt-6 text-center">
-          <button
-            onClick={() => navigate('/corporate-services')}
+          <Link
+            to="/corporate-services"
             className="inline-flex items-center gap-2 px-6 py-3 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-colors text-sm"
           >
             View All Services
-          </button>
+          </Link>
         </div>
 
       </div>

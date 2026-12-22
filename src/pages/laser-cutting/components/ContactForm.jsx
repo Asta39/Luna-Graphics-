@@ -310,7 +310,7 @@ const ContactForm = ({ serviceName }) => {
                   <span className="font-medium">+254 791 159 618</span>
                 </a>
                 <a
-                  href="mailto:laser@halocreatives.co.ke"
+                  href="mailto:info@lunagraphics.co.ke"
                   className="flex items-center justify-center space-x-2 text-primary hover:text-primary-600 transition-colors duration-200"
                 >
                   <Icon name="Mail" size={16} />

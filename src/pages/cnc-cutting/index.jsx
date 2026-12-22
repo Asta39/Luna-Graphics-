@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import SEO from '../../components/SEO';
 import { services } from '../../data/serviceData'; // 1. Your central data import
 
@@ -99,7 +99,7 @@ const CNCCuttingServicesPage = () => {
 
   const breadcrumbItems = [
     { label: "Home", path: "/" },
-    { label: "Services", path: "/services" },
+    { label: "Services", path: "/corporate-services" },
     { label: pageData.title, path: null }
   ];
   
@@ -193,10 +193,10 @@ const CNCCuttingServicesPage = () => {
             <div>
               <h3 className="font-heading font-semibold mb-4">Quick Links</h3>
               <ul className="space-y-2 text-sm text-gray-300">
-                <li><button onClick={() => navigate('/')} className="hover:text-white transition-colors">Home</button></li>
-                <li><button onClick={() => navigate('/services/large-format')} className="hover:text-white transition-colors">Services</button></li>
-                <li><button onClick={() => navigate('/gallery')} className="hover:text-white transition-colors">Gallery</button></li>
-                <li><button onClick={() => navigate('/contact')} className="hover:text-white transition-colors">Contact</button></li>
+                <li><Link to="/" className="hover:text-white transition-colors">Home</Link></li>
+                <li><Link to="/services/large-format" className="hover:text-white transition-colors">Services</Link></li>
+                <li><Link to="/gallery" className="hover:text-white transition-colors">Gallery</Link></li>
+                <li><Link to="/contact" className="hover:text-white transition-colors">Contact</Link></li>
               </ul>
             </div>
             

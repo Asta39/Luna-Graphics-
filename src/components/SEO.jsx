@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 
 const SEO = ({
@@ -25,6 +25,12 @@ const SEO = ({
     if (url.startsWith('http')) return url;
     return `${siteUrl}${url.startsWith('/') ? '' : '/'}${url}`;
   };
+
+  // React 19 adds Helmet's tags next to whatever is already in <head>, so drop the
+  // index.html fallbacks (and tags saved by the prerender) once this page has its own.
+  useEffect(() => {
+    document.head.querySelectorAll('[data-seo-default]').forEach((tag) => tag.remove());
+  }, []);
 
   return (
     <Helmet>

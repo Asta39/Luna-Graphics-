@@ -1,24 +1,9 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom'; // 1. Import useNavigate for navigation
 import Image from '../AppImage';
 import Icon from '../AppIcon';
 import Button from '../ui/Button';
 
-// 2. The onServiceClick prop is removed, as the component handles its own navigation
 const RelatedServices = ({ relatedServices }) => {
-  const navigate = useNavigate(); // 3. Initialize the navigate function
-
-  // 4. Create an internal handler to navigate to the correct path
-  const handleNavigation = (path) => {
-    // Check if a path is provided to avoid errors
-    if (path) {
-      navigate(path);
-      window.scrollTo(0, 0); // A good practice to scroll to the top of the new page
-    } else {
-      console.error("Navigation error: No path provided for this service.");
-    }
-  };
-
   return (
     <div className="bg-background py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -99,8 +84,7 @@ const RelatedServices = ({ relatedServices }) => {
                 <Button
                   variant="outline"
                   size="sm"
-                  // 5. Use the internal handler, passing the service's unique path
-                  onClick={() => handleNavigation(service.path)}
+                  to={service.path}
                   iconName="ArrowRight"
                   iconPosition="right"
                   fullWidth

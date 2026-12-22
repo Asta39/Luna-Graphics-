@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import SEO from '../../components/SEO';
-import { useSearchParams, useNavigate } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import Icon from '../../components/AppIcon';
 import Button from '../../components/ui/Button';
@@ -12,13 +12,22 @@ import HeroBanner from './components/HeroBanner';
 import ProductCard from './components/ProductCard';
 import InquiryModal from './components/InquiryModal';
 import Pagination from '../../components/ui/Pagination';
+import BrowseAll from '../../components/ui/BrowseAll';
 import ServicesCarousel from './components/ServicesCarousel';
 import GoogleReviews from '../homepage/components/GoogleReviews';
 import CaseStudies from '../corporate-services/components/CaseStudies';
 import Footer from '../homepage/components/Footer';
 
+const productsByCategory = categories
+  .map((category) => ({
+    name: category.name,
+    links: products
+      .filter((product) => product.category === category.id)
+      .map((product) => ({ to: `/shop/product/${product.id}`, label: product.name })),
+  }))
+  .filter((group) => group.links.length > 0);
+
 const Shop = () => {
-  const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   
   const [activeCategory, setActiveCategory] = useState('all');
@@ -293,8 +302,7 @@ const Shop = () => {
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ delay: index * 0.1 }}
-                  className="bg-white card-surface rounded-2xl p-4 flex gap-4 hover:shadow-lg transition-shadow cursor-pointer"
-                  onClick={() => navigate(`/shop/product/${product.id}`)}
+                  className="bg-white card-surface rounded-2xl p-4 flex gap-4 hover:shadow-lg transition-shadow relative"
                 >
                   <div className="relative w-24 h-24 sm:w-32 sm:h-32 flex-shrink-0 bg-white rounded-xl overflow-hidden border border-gray-100">
                     <img src={product.images?.[0] || product.image} alt={product.name} className="w-full h-full object-cover" />
@@ -303,7 +311,7 @@ const Shop = () => {
                     </div>
                   </div>
                   <div className="flex-1 min-w-0">
-                    <h3 className="font-semibold text-base text-gray-900 mb-2 truncate">{product.name}</h3>
+                    <h3 className="font-semibold text-base text-gray-900 mb-2 truncate"><Link to={`/shop/product/${product.id}`} className="after:absolute after:inset-0">{product.name}</Link></h3>
                     <div className="flex items-baseline gap-2 mb-2">
                       <span className="text-lg sm:text-xl font-bold text-emerald-600">{formatPrice(product.price)}</span>
                       <span className="text-sm text-gray-400 line-through">{formatPrice(product.oldPrice)}</span>
@@ -311,7 +319,7 @@ const Shop = () => {
                     <Button 
                       variant="primary" 
                       size="sm" 
-                      className="bg-emerald-600 hover:bg-emerald-700"
+                      className="relative z-10 bg-emerald-600 hover:bg-emerald-700"
                       onClick={(e) => {
                         e.stopPropagation();
                         openInquiry(product);
@@ -422,6 +430,8 @@ const Shop = () => {
               </div>
             </div>
           )}
+
+          <BrowseAll title="Browse all products" groups={productsByCategory} />
         </div>
       </section>
 
@@ -447,12 +457,12 @@ const Shop = () => {
               <Icon name="MessageCircle" size={20} />
               WhatsApp us
             </button>
-            <button
-              onClick={() => navigate('/contact')}
+            <Link
+              to="/contact"
               className="press h-12 px-7 rounded-full bg-white/10 text-white font-semibold inline-flex items-center justify-center hover:bg-white/15"
             >
               Request a custom quote
-            </button>
+            </Link>
           </div>
         </div>
       </section>
