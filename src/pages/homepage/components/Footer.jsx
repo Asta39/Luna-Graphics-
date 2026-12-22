@@ -33,9 +33,13 @@ const Footer = () => {
   const exploreLinks = [
     { label: 'Shop', path: '/' },
     { label: 'Corporate', path: '/corporate-services' },
+    { label: 'Corporate branding', path: '/corporate/corporate-branding' },
+    { label: 'Events and exhibitions', path: '/corporate/events-exhibitions' },
     { label: 'Gallery', path: '/gallery' },
+    { label: 'About', path: '/about' },
     { label: 'Our team', path: '/team' },
     { label: 'Careers', path: '/careers' },
+    { label: 'FAQ', path: '/faq' },
     { label: 'Contact', path: '/contact' },
   ];
 
@@ -46,6 +50,7 @@ const Footer = () => {
     { label: 'DTF printing', path: '/services/dtf-printing' },
     { label: 'CNC cutting', path: '/services/cnc-cutting' },
     { label: 'Laser cutting', path: '/services/laser-cutting' },
+    { label: 'Plotting', path: '/services/plotting' },
   ];
 
   const socials = [

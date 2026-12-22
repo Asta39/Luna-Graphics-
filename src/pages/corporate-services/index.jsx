@@ -216,13 +216,13 @@ const CorporateServicesPage = () => {
                   <a href="/corporate-services" className="hover:text-white transition-colors">Corporate Branding</a>
                 </li>
                 <li>
-                  <a href="/large-format" className="hover:text-white transition-colors">Large Format Printing</a>
+                  <a href="/services/large-format" className="hover:text-white transition-colors">Large Format Printing</a>
                 </li>
                 <li>
-                  <a href="/cnc-cutting" className="hover:text-white transition-colors">CNC Cutting</a>
+                  <a href="/services/cnc-cutting" className="hover:text-white transition-colors">CNC Cutting</a>
                 </li>
                 <li>
-                  <a href="/t-shirt-printing" className="hover:text-white transition-colors">Custom Merchandise</a>
+                  <a href="/services/t-shirt-printing" className="hover:text-white transition-colors">Custom Merchandise</a>
                 </li>
               </ul>
             </div>

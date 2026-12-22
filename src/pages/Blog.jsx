@@ -11,7 +11,7 @@ import { blogPosts, blogCategories, searchPosts, generateBlogListingSchema } fro
 // Some posts use categories that have no filter button, so build names from the id
 const categoryName = (id) =>
   blogCategories.find((cat) => cat.id === id)?.name ||
-  id.replace(/-/g, ' ').replace(/^./, (letter) => letter.toUpperCase());
+  id.replace(/-/g, ' ').replace(/^./, (letter) => letter.toUpperCase()).replace('Cnc', 'CNC');
 
 const articlesByTopic = Object.entries(
   blogPosts.reduce((groups, post) => {

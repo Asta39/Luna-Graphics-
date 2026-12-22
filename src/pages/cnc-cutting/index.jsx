@@ -99,7 +99,7 @@ const CNCCuttingServicesPage = () => {
 
   const breadcrumbItems = [
     { label: "Home", path: "/" },
-    { label: "Services", path: "/services" },
+    { label: "Services", path: "/corporate-services" },
     { label: pageData.title, path: null }
   ];
   

@@ -118,7 +118,7 @@ const UVPrintingServicesPage = () => {
     }))
   } : null;
 
-  const breadcrumbItems = [ { label: "Home", path: "/" }, { label: "Services", path: "/services" }, { label: pageData.title, path: null } ];
+  const breadcrumbItems = [ { label: "Home", path: "/" }, { label: "Services", path: "/corporate-services" }, { label: pageData.title, path: null } ];
 
   const handleGetQuote = () => navigate('/contact', { state: { service: pageData.title } });
 
