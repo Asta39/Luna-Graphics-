@@ -115,6 +115,8 @@ const BlogPost = () => {
   }
 
   const category = blogCategories.find(cat => cat.id === post.category);
+  // Show the revision date once an article has been rewritten well after it was published
+  const wasRevised = new Date(post.updatedAt) - new Date(post.publishedAt) > 30 * 24 * 60 * 60 * 1000;
 
   return (
     <div className="min-h-screen bg-white">
@@ -188,7 +190,8 @@ const BlogPost = () => {
           <div className="flex items-center gap-4 text-sm text-gray-500">
             <span className="flex items-center gap-1">
               <Icon name="Calendar" size={16} />
-              {new Date(post.publishedAt).toLocaleDateString('en-KE', {
+              {wasRevised && 'Updated '}
+              {new Date(wasRevised ? post.updatedAt : post.publishedAt).toLocaleDateString('en-KE', {
                 year: 'numeric',
                 month: 'long',
                 day: 'numeric'
