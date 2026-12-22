@@ -28290,44 +28290,48 @@ ${createTable(
   {
     id: 204,
     slug: 'roll-up-banner-printing-nairobi-cost',
-    title: 'Roll-Up Banner Printing in Nairobi: Prices, Sizes & What Affects the Cost',
-    excerpt: 'Planning to print roll-up banners in Nairobi? This guide breaks down the real cost factors — material quality, banner size, stand type, print resolution, and turnaround time — with current 2024 prices from Luna Graphics.',
+    title: 'Roll-Up Banner Prices in Nairobi: Sizes and What You Get',
+    excerpt: 'A printed roll-up banner with its stand and carry bag costs KES 11,500 at Luna Graphics in Nairobi. Compare the 850mm and 1000mm sizes, see what the price includes, and find a cheaper option for short events.',
     content: `
-<h2>Roll-Up Banner Prices in Nairobi (2024)</h2>
-<p>Roll-up banners (also called retractable banners or pull-up banners) are the most popular portable display solution for businesses in Nairobi. They are used at trade shows, exhibitions, office receptions, events, product launches, and in-store promotions. At Luna Graphics, we produce roll-up banners daily and know exactly what drives the cost — let us break it down for you.</p>
+<h2>How much does a roll-up banner cost in Nairobi?</h2>
+<p>A roll-up banner costs <strong>KES 11,500</strong> at Luna Graphics. That covers the retractable stand, the printed banner and a carry bag. The 850mm and 1000mm widths are the same price, and both are ready in 24 hours.</p>
 
 ${createTable(
-  ['Banner Type', 'Size', 'Print Only', 'Print + Economy Stand', 'Print + Premium Stand'],
+  ['Banner', 'Size (width × height)', 'Price', 'Ready in'],
   [
-    ['Standard Roll-Up', '85cm × 200cm', 'KES 1,500', 'KES 3,500', 'KES 5,500'],
-    ['Wide Roll-Up', '100cm × 200cm', 'KES 1,800', 'KES 4,000', 'KES 6,500'],
-    ['Extra-Wide Roll-Up', '120cm × 200cm', 'KES 2,200', 'KES 5,000', 'KES 7,500'],
-    ['Double-Sided Roll-Up', '85cm × 200cm', 'KES 3,000', 'KES 6,500', 'KES 9,000'],
-    ['Outdoor Roll-Up', '85cm × 200cm', 'KES 2,500', 'KES 5,500', 'KES 8,000']
+    ['<a href="/shop/product/roll-up-banner-850" style="color:#2563eb;text-decoration:underline;">Roll-up banner 850mm</a>', '85cm × 200cm', 'KES 11,500', '24 hours'],
+    ['<a href="/shop/product/roll-up-banner-1000" style="color:#2563eb;text-decoration:underline;">Roll-up banner 1000mm</a>', '100cm × 200cm', 'KES 11,500', '24 hours'],
+    ['<a href="/shop/product/pull-up-banner" style="color:#2563eb;text-decoration:underline;">Pull-up banner</a>', '85cm × 200cm', 'KES 11,500', '24 to 48 hours'],
+    ['<a href="/shop/product/x-banner-stand" style="color:#2563eb;text-decoration:underline;">X-banner stand</a>', '60cm × 160cm', 'KES 6,500', '24 hours']
   ]
 )}
 
-<h2>Key Factors That Affect Roll-Up Banner Cost in Nairobi</h2>
+<h2>What the price includes</h2>
+<ul>
+  <li>An aluminium base with a retractable mechanism</li>
+  <li>Your design printed at 1440dpi on 400gsm PVC</li>
+  <li>A carry bag or case</li>
+  <li>A 1 year warranty on the mechanism</li>
+</ul>
+<p>Setup takes about a minute and needs no tools. On the 850mm stand you can also replace the printed banner later, so ask us for a price on a new print when your design changes.</p>
 
-<h3>1. Banner Material Quality</h3>
-<p>Economy banners use standard 380gsm PVC print film. Mid-range uses 440gsm satin film for richer colours. Premium banners use photo-quality film at 220gsm for crisp text and gradient images. The material alone can change the price by KES 500–1,500 per banner.</p>
+<h2>Roll-up banner sizes</h2>
+<h3>850mm: the standard size</h3>
+<p>The 850mm roll-up banner shows a design 85cm wide and 200cm high. The stand weighs 3.5kg, or 4.2kg in its bag, so one person can carry it. It suits receptions, shops, product launches and exhibition tables.</p>
 
-<h3>2. Stand Quality</h3>
-<p>Economy aluminium stands start at KES 1,500–2,000. Mid-range stands with wider, more stable bases run KES 2,500–3,500. Premium chrome or heavy-duty stands for high-traffic events cost KES 4,000–6,000. The stand determines durability and how professional the display looks.</p>
+<h3>1000mm: for bigger rooms</h3>
+<p>The 1000mm roll-up banner is 100cm wide and 200cm high, which gives you about 18% more space for the same price. Choose it for exhibition halls, malls and hotel lobbies, where people read it from further away. Its stand is heavier, at 4.2kg.</p>
 
-<h3>3. Banner Size</h3>
-<p>Standard 85cm width is the most affordable and most common. Wider banners (100cm, 120cm) cost more for both the print and the stand hardware. Taller banners (over 200cm) require special stand mechanisms.</p>
+<h2>Is a pull-up banner the same thing?</h2>
+<p>Yes. Pull-up, roll-up, roller and retractable banner are names for the same kind of stand. The banner rolls into the base, and you pull it up to show it.</p>
 
-<h3>4. Number of Sides</h3>
-<p>Single-sided banners are standard. Double-sided banners (visible from both directions) are popular at trade show entrances and event corridors — typically cost 60–80% more than single-sided equivalents.</p>
+<h2>A cheaper option for short events</h2>
+<p>If the banner is for one indoor event, an <a href="/shop/product/x-banner-stand" style="color:#2563eb;text-decoration:underline;">X-banner stand</a> costs KES 6,500. It is lighter and smaller, at 60cm × 160cm. For a banner you will use again and again, the roll-up is the stronger choice.</p>
 
-<h3>5. Turnaround Time</h3>
-<p>Standard turnaround at Luna Graphics is 24–48 hours. Same-day printing is available for an express fee of KES 500–1,000. Artwork submitted before 10AM is typically ready the same afternoon for simple orders.</p>
+<h2>Ordering several banners</h2>
+<p>Tell us how many you need and the date of your event, and we will send you a quote for the full order.</p>
 
-<h3>6. Quantity</h3>
-<p>Bulk discounts apply for 5+ identical banners. Ordering 10 banners typically saves 10–15% versus ordering individually.</p>
-
-<h2>Roll-Up Banner File Specifications</h2>
+<h2>How to prepare your artwork</h2>
 <p>To get the best print quality, your artwork should be:</p>
 <ul>
   <li>Resolution: minimum 100 DPI at full size (150 DPI preferred)</li>
@@ -28338,7 +28342,7 @@ ${createTable(
 </ul>
 <p>We also offer free artwork checking and can resize or reformat your files for a small design fee if needed.</p>
 
-<h2>Order Your Roll-Up Banners from Luna Graphics</h2>
+<h2>Order your roll-up banner</h2>
 <p>Visit our Kweria Road, Nairobi CBD showroom to see samples of all our stand types, or WhatsApp us at +254 791 159 618 with your artwork and quantity. We will send you a precise quote within the hour.</p>
 <div style="background:#f0f7ff;border-left:4px solid #2563eb;padding:16px 20px;border-radius:8px;margin:24px 0;">
   <p style="margin:0 0 8px;font-weight:600;color:#1e40af;">Related large format printing services:</p>
@@ -28358,11 +28362,11 @@ ${createTable(
     tags: ["Roll-Up Banner Nairobi", "Retractable Banner Kenya", "Pull-Up Banner Nairobi", "Banner Printing Prices Kenya", "Display Banners Nairobi", "Trade Show Banners Kenya"],
     featuredImage: "/assets/stands.webp",
     publishedAt: "2024-06-15T09:00:00Z",
-    updatedAt: "2024-06-15T09:00:00Z",
-    readTime: 7,
+    updatedAt: "2026-12-23T09:00:00Z",
+    readTime: 3,
     featured: false,
-    metaTitle: "Roll-Up Banner Printing Nairobi: Prices & Cost Guide 2024 | Luna Graphics",
-    metaDescription: "Roll-up banner prices in Nairobi 2024. Standard banner from KES 3,500 with stand. Covers size, material, stand quality, and turnaround time factors. Same-day printing available."
+    metaTitle: "Roll-Up Banner Prices & Sizes in Nairobi | Luna Graphics",
+    metaDescription: "Roll-up banners cost KES 11,500 at Luna Graphics Nairobi, with the stand, print and carry bag. Choose 85cm or 100cm wide, 2m high, ready in 24 hours."
   },
 
   {
@@ -28378,7 +28382,7 @@ ${createTable(
 <h2>Exhibition Display Products We Offer</h2>
 
 <h3>Pull-Up / Roll-Up Banners</h3>
-<p>The most versatile exhibition display. Compact for transport, quick to set up, and available in sizes from 60cm to 150cm wide. Print from KES 1,500; complete with stand from KES 3,500. Ideal for product information, brand messaging, and directional signage at any exhibition.</p>
+<p>The most versatile exhibition display. Compact for transport and quick to set up, 85cm or 100cm wide and 2m high. KES 11,500 complete with stand, print and carry bag. Ideal for product information, brand messaging, and directional signage at any exhibition.</p>
 
 <h3>Teardrop & Feather Flags</h3>
 <p>Teardrop and feather flags create vertical movement that catches the eye at outdoor events and busy trade show floors. Available in 3m, 4m, and 5m heights. Popular for outdoor expos, brand activations, and roadside marketing. From KES 6,000 complete with base and ground spike.</p>
@@ -28444,7 +28448,7 @@ ${createTable(
     readTime: 8,
     featured: false,
     metaTitle: "Exhibition Display Solutions Nairobi: Banners, Flags & Booth Branding | Luna Graphics",
-    metaDescription: "Complete exhibition display solutions in Nairobi. Pull-up banners from KES 3,500, teardrop flags from KES 6,000, pop-up stands from KES 18,000. Trade show printing specialists in Nairobi CBD."
+    metaDescription: "Complete exhibition display solutions in Nairobi. Pull-up banners at KES 11,500, teardrop flags from KES 6,000, pop-up stands from KES 18,000. Trade show printing specialists in Nairobi CBD."
   }
 
 

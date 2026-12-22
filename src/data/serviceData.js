@@ -896,8 +896,8 @@ export const services =
       },
       {
         slug: "roll-up-banner-printing-nairobi-cost",
-        title: "Roll-Up Banner Printing in Nairobi: Prices & What Affects the Cost",
-        excerpt: "Banner costs explained — size, material, stand quality, and turnaround time all factor in.",
+        title: "Roll-Up Banner Prices in Nairobi: Sizes and What You Get",
+        excerpt: "KES 11,500 with the stand, print and carry bag. Compare the 850mm and 1000mm sizes.",
         category: "Large Format",
         image: "/assets/stands.webp"
       },
@@ -1165,8 +1165,8 @@ export const services =
     relatedBlogPosts: [
       {
         slug: "roll-up-banner-printing-nairobi-cost",
-        title: "Roll-Up Banner Printing in Nairobi: Prices & What Affects the Cost",
-        excerpt: "Size, material, stand type — everything that drives the price of a roll-up banner in Nairobi.",
+        title: "Roll-Up Banner Prices in Nairobi: Sizes and What You Get",
+        excerpt: "KES 11,500 with the stand, print and carry bag. Compare the 850mm and 1000mm sizes.",
         category: "Large Format",
         image: "/assets/stands.webp"
       },
