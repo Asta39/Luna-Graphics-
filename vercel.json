@@ -1,5 +1,6 @@
 {
   "outputDirectory": "build",
+  "trailingSlash": false,
   "redirects": [
     {
       "source": "/shop",
@@ -14,6 +15,11 @@
     {
       "source": "/homepage",
       "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/contact-page",
+      "destination": "/contact",
       "permanent": true
     },
     {
