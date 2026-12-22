@@ -4,8 +4,21 @@ import SEO from '../components/SEO';
 import Icon from '../components/AppIcon';
 import BlogCard from '../components/blog/BlogCard';
 import Header from '../components/ui/Header';
+import BrowseAll from '../components/ui/BrowseAll';
 
 import { blogPosts, blogCategories, searchPosts, generateBlogListingSchema } from '../data/blogData';
+
+// Some posts use categories that have no filter button, so build names from the id
+const categoryName = (id) =>
+  blogCategories.find((cat) => cat.id === id)?.name ||
+  id.replace(/-/g, ' ').replace(/^./, (letter) => letter.toUpperCase());
+
+const articlesByTopic = Object.entries(
+  blogPosts.reduce((groups, post) => {
+    (groups[post.category] ||= []).push({ to: `/blog/${post.slug}`, label: post.title });
+    return groups;
+  }, {})
+).map(([id, links]) => ({ name: categoryName(id), links }));
 
 const Blog = () => {
   const [searchQuery, setSearchQuery] = useState('');
@@ -303,6 +316,8 @@ const Blog = () => {
               )}
             </>
           )}
+
+          <BrowseAll title="Browse all articles by topic" groups={articlesByTopic} />
         </div>
       </section>
 

@@ -36,10 +36,12 @@
     <!--
       ================================================================================
       DEFAULT/FALLBACK SEO & SOCIAL TAGS
+      Tags marked data-seo-default are removed by src/components/SEO.jsx as soon as
+      a page sets its own, so every page ends up with one title and one description.
       ================================================================================
     -->
-    <title>Luna Graphics | Premier Print Shop in Nairobi</title>
-    <meta 
+    <title data-seo-default>Luna Graphics | Premier Print Shop in Nairobi</title>
+    <meta data-seo-default 
         name="description" 
         content="Luna Graphics is Nairobi's top choice for professional printing services. As a quality and premium print shop in Nairobi, we offer large format, UV printing, CNC cutting, corporate branding, and custom merchandise. Fast, reliable, and high-quality results."
     />
@@ -48,7 +50,7 @@
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <meta name="author" content="Luna Graphics" />
     <meta name="copyright" content="© 2024 Luna Graphics. All rights reserved." />
-    <meta name="keywords" content="printing services Nairobi, print shop Nairobi, large format printing Kenya, UV printing Nairobi, CNC cutting Kenya, corporate branding Nairobi, custom merchandise Kenya, Luna Graphics" />
+    <meta data-seo-default name="keywords" content="printing services Nairobi, print shop Nairobi, large format printing Kenya, UV printing Nairobi, CNC cutting Kenya, corporate branding Nairobi, custom merchandise Kenya, Luna Graphics" />
     
     <!-- ===== ENHANCED SEO: Geo Tags for Local SEO ===== -->
     <meta name="geo.region" content="KE-30" />
@@ -60,15 +62,15 @@
     <meta property="og:locale" content="en_KE" />
 
     <!-- Open Graph (for Facebook, LinkedIn, etc.) -->
-    <meta property="og:title" content="Luna Graphics | Premier Printing & Branding in Nairobi" />
-    <meta property="og:description" content="Luna Graphics: Your trusted quality and premium print shop in Nairobi for all printing and branding needs in Kenya." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://lunagraphics.co.ke/" />
-    <meta property="og:image" content="https://lunagraphics.co.ke/social-sharing-image.jpg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Luna Graphics - Premier Print Shop in Nairobi" />
-    <meta property="og:site_name" content="Luna Graphics" />
+    <meta data-seo-default property="og:title" content="Luna Graphics | Premier Printing & Branding in Nairobi" />
+    <meta data-seo-default property="og:description" content="Luna Graphics: Your trusted quality and premium print shop in Nairobi for all printing and branding needs in Kenya." />
+    <meta data-seo-default property="og:type" content="website" />
+    <meta data-seo-default property="og:url" content="https://lunagraphics.co.ke/" />
+    <meta data-seo-default property="og:image" content="https://lunagraphics.co.ke/social-sharing-image.jpg" />
+    <meta data-seo-default property="og:image:width" content="1200" />
+    <meta data-seo-default property="og:image:height" content="630" />
+    <meta data-seo-default property="og:image:alt" content="Luna Graphics - Premier Print Shop in Nairobi" />
+    <meta data-seo-default property="og:site_name" content="Luna Graphics" />
     
     <!-- ===== ENHANCED SEO: Business Contact Data ===== -->
     <meta property="business:contact_data:locality" content="Nairobi" />
@@ -77,13 +79,13 @@
     <meta property="business:contact_data:email" content="info@lunagraphics.co.ke" />
 
     <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@LunaGraphicsKE" />
+    <meta data-seo-default name="twitter:card" content="summary_large_image" />
+    <meta data-seo-default name="twitter:site" content="@LunaGraphicsKE" />
     <meta name="twitter:creator" content="@LunaGraphicsKE" />
-    <meta name="twitter:title" content="Luna Graphics | Premier Printing & Branding in Nairobi" />
-    <meta name="twitter:description" content="Luna Graphics: Your trusted quality and premium print shop in Nairobi for all printing and branding needs in Kenya." />
-    <meta name="twitter:image" content="https://lunagraphics.co.ke/social-sharing-image.jpg" />
-    <meta name="twitter:image:alt" content="Luna Graphics - Premier Print Shop in Nairobi" />
+    <meta data-seo-default name="twitter:title" content="Luna Graphics | Premier Printing & Branding in Nairobi" />
+    <meta data-seo-default name="twitter:description" content="Luna Graphics: Your trusted quality and premium print shop in Nairobi for all printing and branding needs in Kenya." />
+    <meta data-seo-default name="twitter:image" content="https://lunagraphics.co.ke/social-sharing-image.jpg" />
+    <meta data-seo-default name="twitter:image:alt" content="Luna Graphics - Premier Print Shop in Nairobi" />
 
     <!--
       ================================================================================

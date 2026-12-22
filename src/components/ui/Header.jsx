@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import Icon from '../AppIcon';
 import Button from './Button';
 import useClickOutside from '../../hooks/useClickOutside';
@@ -369,18 +369,22 @@ const handleSearch = (e) => {
     };
   }, [mobileMenuOpen]);
 
-  const handleNavigation = (path, isExternal = false) => {
+  // Links navigate by themselves; this only records the click and closes the menus
+  const handleLinkClick = (path) => {
     trackEvent('navigation', { category: 'Header', label: path });
-
-    if (isExternal) {
-      window.open(path, '_blank');
-    } else {
-      navigate(path);
-    }
-    
     setMobileMenuOpen(false);
     closeAllDropdowns();
   };
+
+  const linkProps = (item) => ({
+    onClick: () => {
+      if (item.isDownload) trackEvent('download', { category: 'Resources', label: item.label });
+      handleLinkClick(item.path);
+    },
+    ...(item.isExternal || item.isDownload
+      ? { to: item.path.trim(), target: '_blank', rel: 'noopener noreferrer', reloadDocument: true }
+      : { to: item.path }),
+  });
 
   const handleWhatsAppClick = () => {
     trackEvent('contact_click', { category: 'Header', label: 'WhatsApp' });
@@ -431,23 +435,18 @@ const handleSearch = (e) => {
         <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             {/* Logo */}
-            <div 
-              className="flex-shrink-0 cursor-pointer"
-              onClick={() => handleNavigation('/')}
-            >
+            <Link to="/" onClick={() => handleLinkClick('/')} className="flex-shrink-0">
               <Logo />
-            </div>
+            </Link>
 
             {/* Desktop Navigation */}
             <nav className="hidden lg:flex items-center space-x-1" ref={megaMenuRef}>
-              <button
+              <Link to="/" onClick={() => handleLinkClick('/')}
                 className={`px-3 py-2 text-sm font-semibold transition-colors duration-200 ${
                   isActivePath('/') ? 'text-emerald-600 border-b-2 border-emerald-600' : 'text-gray-600 hover:text-emerald-600'
-                }`}
-                onClick={() => handleNavigation('/')}
-              >
+                }`}>
                 Home
-              </button>
+              </Link>
 
               {/* Single mega menu trigger */}
               <button
@@ -460,14 +459,12 @@ const handleSearch = (e) => {
                 <Icon name="ChevronDown" size={16} className={`transition-transform duration-200 ${megaMenuOpen ? 'rotate-180' : ''}`} />
               </button>
 
-              <button
+              <Link to="/contact" onClick={() => handleLinkClick('/contact')}
                 className={`px-3 py-2 text-sm font-semibold transition-colors duration-200 ${
                   isActivePath('/contact') ? 'text-emerald-600 border-b-2 border-emerald-600' : 'text-gray-600 hover:text-emerald-600'
-                }`}
-                onClick={() => handleNavigation('/contact')}
-              >
+                }`}>
                 Contact
-              </button>
+              </Link>
 
               {/* Mega Menu Panel */}
               {megaMenuOpen && (
@@ -487,14 +484,14 @@ const handleSearch = (e) => {
                       </div>
                       <div className="space-y-1">
                         {shopCategories.map(item => (
-                          <button key={item.label} onClick={() => handleNavigation(item.path)}
+                          <Link key={item.label} {...linkProps(item)}
                             className="flex items-center gap-2.5 w-full p-2 rounded-lg hover:bg-emerald-50 text-left group transition-colors">
                             <Icon name={item.icon} size={15} className="text-emerald-500 flex-shrink-0" />
                             <div>
                               <div className="text-sm font-medium text-gray-800 group-hover:text-emerald-700">{item.label}</div>
                               <div className="text-xs text-gray-400 leading-tight">{item.description}</div>
                             </div>
-                          </button>
+                          </Link>
                         ))}
                       </div>
                     </div>
@@ -509,14 +506,14 @@ const handleSearch = (e) => {
                       </div>
                       <div className="space-y-1">
                         {servicesItems.map(item => (
-                          <button key={item.label} onClick={() => handleNavigation(item.path)}
+                          <Link key={item.label} {...linkProps(item)}
                             className="flex items-center gap-2.5 w-full p-2 rounded-lg hover:bg-emerald-50 text-left group transition-colors">
                             <Icon name={item.icon} size={15} className="text-emerald-500 flex-shrink-0" />
                             <div>
                               <div className="text-sm font-medium text-gray-800 group-hover:text-emerald-700">{item.label}</div>
                               <div className="text-xs text-gray-400 leading-tight">{item.description}</div>
                             </div>
-                          </button>
+                          </Link>
                         ))}
                       </div>
                     </div>
@@ -531,7 +528,7 @@ const handleSearch = (e) => {
                       </div>
                       <div className="space-y-1">
                         {corporateItems.map(item => (
-                          <button key={item.label} onClick={() => handleNavigation(item.path, item.isExternal)}
+                          <Link key={item.label} {...linkProps(item)}
                             className="flex items-center gap-2.5 w-full p-2 rounded-lg hover:bg-emerald-50 text-left group transition-colors">
                             <Icon name={item.icon} size={15} className="text-emerald-500 flex-shrink-0" />
                             <div className="flex-1">
@@ -541,7 +538,7 @@ const handleSearch = (e) => {
                               </div>
                               <div className="text-xs text-gray-400 leading-tight">{item.description}</div>
                             </div>
-                          </button>
+                          </Link>
                         ))}
                       </div>
                     </div>
@@ -556,14 +553,14 @@ const handleSearch = (e) => {
                       </div>
                       <div className="space-y-1">
                         {careersItems.map(item => (
-                          <button key={item.label} onClick={() => handleNavigation(item.path, item.isExternal)}
+                          <Link key={item.label} {...linkProps(item)}
                             className="flex items-center gap-2.5 w-full p-2 rounded-lg hover:bg-emerald-50 text-left group transition-colors">
                             <Icon name={item.icon} size={15} className="text-emerald-500 flex-shrink-0" />
                             <div>
                               <div className="text-sm font-medium text-gray-800 group-hover:text-emerald-700">{item.label}</div>
                               <div className="text-xs text-gray-400 leading-tight">{item.description}</div>
                             </div>
-                          </button>
+                          </Link>
                         ))}
                       </div>
                     </div>
@@ -578,11 +575,7 @@ const handleSearch = (e) => {
                       </div>
                       <div className="space-y-1 mb-6">
                         {resourcesItems.map(item => (
-                          <button key={item.label}
-                            onClick={() => {
-                              if (item.isDownload) { window.open(item.path, '_blank'); setMegaMenuOpen(false); }
-                              else handleNavigation(item.path);
-                            }}
+                          <Link key={item.label} {...linkProps(item)}
                             className="flex items-center gap-2.5 w-full p-2 rounded-lg hover:bg-emerald-50 text-left group transition-colors">
                             <Icon name={item.icon} size={15} className="text-emerald-500 flex-shrink-0" />
                             <div className="flex-1">
@@ -592,19 +585,17 @@ const handleSearch = (e) => {
                               </div>
                               <div className="text-xs text-gray-400 leading-tight">{item.description}</div>
                             </div>
-                          </button>
+                          </Link>
                         ))}
                       </div>
                       {/* CTA */}
                       <div className="bg-white card-surface rounded-xl p-4">
                         <p className="text-xs font-semibold text-emerald-800 mb-1">Need a quote?</p>
                         <p className="text-xs text-emerald-600 mb-3">Get a custom print quote in minutes.</p>
-                        <button
-                          onClick={() => handleNavigation('/contact')}
-                          className="w-full py-2 bg-emerald-600 text-white text-xs font-semibold rounded-lg hover:bg-emerald-700 transition-colors"
-                        >
+                        <Link to="/contact" onClick={() => handleLinkClick('/contact')}
+                          className="block w-full py-2 bg-emerald-600 text-white text-center text-xs font-semibold rounded-lg hover:bg-emerald-700 transition-colors">
                           Get a Quote
-                        </button>
+                        </Link>
                       </div>
                     </div>
 
@@ -745,15 +736,13 @@ const handleSearch = (e) => {
               </button>
 
               {/* Home */}
-              <button
+              <Link to="/" onClick={() => handleLinkClick('/')}
                 className={`flex items-center space-x-3 w-full p-3 rounded-lg transition-colors duration-200 text-left border-b border-gray-100 ${
                   isActivePath('/') ? 'bg-black/[0.05] text-emerald-700 font-semibold' : 'text-gray-700 hover:bg-black/[0.04]'
-                }`}
-                onClick={() => handleNavigation('/')}
-              >
+                }`}>
                 <Icon name="Home" size={20} />
                 <span className="text-base font-medium">Home</span>
-              </button>
+              </Link>
 
               {/* Shop Section - Mobile */}
               <div className="border-b border-gray-100 pb-2">
@@ -776,11 +765,9 @@ const handleSearch = (e) => {
                 {shopDropdownOpen && (
                   <div className="pl-4 space-y-1 animate-slide-down">
                     {shopCategories.map((item) => (
-                      <button
-                        key={item.label}
-                        className="press flex items-center space-x-3 w-full p-3 rounded-xl hover:bg-emerald-50 transition-colors duration-200 text-left"
-                        onClick={() => handleNavigation(item.path)}
-                      >
+                      <Link
+                        key={item.label} {...linkProps(item)}
+                        className="press flex items-center space-x-3 w-full p-3 rounded-xl hover:bg-emerald-50 transition-colors duration-200 text-left">
                         <div className="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center">
                           <Icon name={item.icon} size={16} className="text-emerald-600" />
                         </div>
@@ -788,7 +775,7 @@ const handleSearch = (e) => {
                           <div className="text-sm font-semibold text-gray-900">{item.label}</div>
                           <div className="text-xs text-gray-500">{item.description}</div>
                         </div>
-                      </button>
+                      </Link>
                     ))}
                   </div>
                 )}
@@ -815,11 +802,9 @@ const handleSearch = (e) => {
                 {servicesDropdownOpen && (
                   <div className="pl-4 space-y-1 animate-slide-down">
                     {servicesItems.map((item) => (
-                      <button
-                        key={item.label}
-                        className="press flex items-center space-x-3 w-full p-3 rounded-xl hover:bg-gray-50 transition-colors duration-200 text-left"
-                        onClick={() => handleNavigation(item.path)}
-                      >
+                      <Link
+                        key={item.label} {...linkProps(item)}
+                        className="press flex items-center space-x-3 w-full p-3 rounded-xl hover:bg-gray-50 transition-colors duration-200 text-left">
                         <div className="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center">
                           <Icon name={item.icon} size={16} className="text-emerald-600" />
                         </div>
@@ -827,7 +812,7 @@ const handleSearch = (e) => {
                           <div className="text-sm font-semibold text-gray-900">{item.label}</div>
                           <div className="text-xs text-gray-500">{item.description}</div>
                         </div>
-                      </button>
+                      </Link>
                     ))}
                   </div>
                 )}
@@ -854,11 +839,9 @@ const handleSearch = (e) => {
                 {corporateDropdownOpen && (
                   <div className="pl-4 space-y-1 animate-slide-down">
                     {corporateItems.map((item) => (
-                      <button
-                        key={item.label}
-                        className="press flex items-center space-x-3 w-full p-3 rounded-xl hover:bg-gray-50 transition-colors duration-200 text-left"
-                        onClick={() => handleNavigation(item.path, item.isExternal)}
-                      >
+                      <Link
+                        key={item.label} {...linkProps(item)}
+                        className="press flex items-center space-x-3 w-full p-3 rounded-xl hover:bg-gray-50 transition-colors duration-200 text-left">
                         <div className="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center">
                           <Icon name={item.icon} size={16} className="text-emerald-600" />
                         </div>
@@ -869,7 +852,7 @@ const handleSearch = (e) => {
                           </div>
                           <div className="text-xs text-gray-500">{item.description}</div>
                         </div>
-                      </button>
+                      </Link>
                     ))}
                   </div>
                 )}
@@ -896,11 +879,9 @@ const handleSearch = (e) => {
                 {careersDropdownOpen && (
                   <div className="pl-4 space-y-1 animate-slide-down">
                     {careersItems.map((item) => (
-                      <button
-                        key={item.label}
-                        className="press flex items-center space-x-3 w-full p-3 rounded-xl hover:bg-gray-50 transition-colors duration-200 text-left"
-                        onClick={() => handleNavigation(item.path, item.isExternal)}
-                      >
+                      <Link
+                        key={item.label} {...linkProps(item)}
+                        className="press flex items-center space-x-3 w-full p-3 rounded-xl hover:bg-gray-50 transition-colors duration-200 text-left">
                         <div className="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center">
                           <Icon name={item.icon} size={16} className="text-emerald-600" />
                         </div>
@@ -911,7 +892,7 @@ const handleSearch = (e) => {
                           </div>
                           <div className="text-xs text-gray-500">{item.description}</div>
                         </div>
-                      </button>
+                      </Link>
                     ))}
                   </div>
                 )}
@@ -938,19 +919,11 @@ const handleSearch = (e) => {
                 {resourcesDropdownOpen && (
                   <div className="pl-4 space-y-1 animate-slide-down">
                     {resourcesItems.map((item) => (
-                      <button
-                        key={item.label}
+                      <Link
+                        key={item.label} {...linkProps(item)}
                         className={`flex items-center space-x-3 w-full p-3 rounded-lg transition-colors duration-200 text-left ${
                           item.isDownload ? 'hover:bg-green-50' : 'hover:bg-gray-50'
                         }`}
-                        onClick={() => {
-                          if (item.isDownload) {
-                            trackEvent('download', { category: 'Resources', label: 'Company Profile PDF' });
-                            window.open(item.path, '_blank');
-                          } else {
-                            handleNavigation(item.path);
-                          }
-                        }}
                       >
                         <div className="flex-shrink-0 w-8 h-8 flex items-center justify-center">
                           <Icon name={item.icon} size={16} className={item.isDownload ? 'text-green-600' : 'text-emerald-600'} />
@@ -964,22 +937,20 @@ const handleSearch = (e) => {
                           </div>
                           <div className="text-xs text-gray-500">{item.description}</div>
                         </div>
-                      </button>
+                      </Link>
                     ))}
                   </div>
                 )}
               </div>
 
               {/* Contact */}
-              <button
+              <Link to="/contact" onClick={() => handleLinkClick('/contact')}
                 className={`flex items-center space-x-3 w-full p-3 rounded-lg transition-colors duration-200 text-left border-b border-gray-100 ${
                   isActivePath('/contact') ? 'bg-black/[0.05] text-emerald-700 font-semibold' : 'text-gray-700 hover:bg-black/[0.04]'
-                }`}
-                onClick={() => handleNavigation('/contact')}
-              >
+                }`}>
                 <Icon name="Phone" size={20} />
                 <span className="text-base font-medium">Contact</span>
-              </button>
+              </Link>
             </div>
           </div>
 

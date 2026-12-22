@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { Link, useParams, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import emailjs from '@emailjs/browser';
 import SEO from '../../components/SEO';
@@ -185,10 +185,10 @@ const ProductDetail = () => {
       <main className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 pb-32 lg:pb-16">
         {/* Back link: where am I, how do I get out */}
         <nav aria-label="Breadcrumb" className="py-4 flex items-center gap-1.5 text-sm text-gray-500 min-w-0">
-          <button onClick={() => navigate('/')} className="press inline-flex items-center gap-1 text-emerald-700 font-medium hover:text-emerald-800">
+          <Link to="/" className="press inline-flex items-center gap-1 text-emerald-700 font-medium hover:text-emerald-800">
             <Icon name="ChevronLeft" size={16} />
             Shop
-          </button>
+          </Link>
           <span aria-hidden="true">/</span>
           <button
             onClick={() => navigate(`/shop?category=${product.category}`)}
@@ -421,9 +421,9 @@ const ProductDetail = () => {
           <section className="mt-14 lg:mt-20">
             <div className="flex items-end justify-between mb-6">
               <h2 className="text-2xl sm:text-3xl font-semibold text-gray-900">You might also like</h2>
-              <button onClick={() => navigate('/')} className="text-sm font-medium text-emerald-700 hover:text-emerald-800">
+              <Link to="/" className="text-sm font-medium text-emerald-700 hover:text-emerald-800">
                 See all
-              </button>
+              </Link>
             </div>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {relatedProducts.map((item) => (

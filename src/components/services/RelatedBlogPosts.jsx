@@ -1,9 +1,7 @@
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import Icon from '../AppIcon';
 
 const RelatedBlogPosts = ({ posts }) => {
-  const navigate = useNavigate();
-
   if (!posts || posts.length === 0) return null;
 
   return (
@@ -23,8 +21,7 @@ const RelatedBlogPosts = ({ posts }) => {
           {posts.map((post) => (
             <article
               key={post.slug}
-              className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow duration-200 cursor-pointer group"
-              onClick={() => navigate(`/blog/${post.slug}`)}
+              className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow duration-200 relative group"
             >
               {post.image && (
                 <div className="h-40 overflow-hidden">
@@ -43,7 +40,7 @@ const RelatedBlogPosts = ({ posts }) => {
                   </span>
                 )}
                 <h3 className="font-semibold text-gray-900 mb-2 leading-snug group-hover:text-primary transition-colors">
-                  {post.title}
+                  <Link to={`/blog/${post.slug}`} className="after:absolute after:inset-0">{post.title}</Link>
                 </h3>
                 {post.excerpt && (
                   <p className="text-sm text-gray-500 line-clamp-2">{post.excerpt}</p>

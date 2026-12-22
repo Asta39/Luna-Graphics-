@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import Icon from 'components/AppIcon';
 
 const Button = React.forwardRef(({
@@ -17,6 +18,7 @@ const Button = React.forwardRef(({
     iconColor = null,
     className = '',
     onClick,
+    to = null, // renders a crawlable link instead of a button
     ...rest
 }, ref) => {
     // Base classes
@@ -115,6 +117,16 @@ const Button = React.forwardRef(({
                     ${disabledClasses}
                     ${className}
                     `;
+
+    if (to) {
+        return (
+            <Link ref={ref} to={to} className={classes} onClick={onClick} {...rest}>
+                {(icon || iconName) && iconPosition === 'left' && renderIcon()}
+                {children}
+                {(icon || iconName) && iconPosition === 'right' && renderIcon()}
+            </Link>
+        );
+    }
 
     return (
         <button

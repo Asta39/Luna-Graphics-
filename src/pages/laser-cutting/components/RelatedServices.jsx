@@ -1,23 +1,9 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom'; // 1. Import useNavigate
+import { Link } from 'react-router-dom';
 import Image from '../../../components/AppImage';
 import Button from '../../../components/ui/Button';
 
-// 2. The `onServiceClick` prop is no longer needed and has been removed.
 const RelatedServices = ({ relatedServices }) => {
-  const navigate = useNavigate(); // 3. Initialize the navigate function
-
-  // 4. Create an internal handler function for navigation.
-  const handleNavigation = (service) => {
-    // We check if a path exists on the service object to avoid errors.
-    if (service && service.path) {
-      navigate(service.path);
-      window.scrollTo(0, 0); // Good practice: scroll to the top of the new page.
-    } else {
-      console.error("Navigation error: No path defined for this service.", service);
-    }
-  };
-
   return (
     <div className="bg-background py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -34,9 +20,7 @@ const RelatedServices = ({ relatedServices }) => {
           {Array.isArray(relatedServices) && relatedServices.map((service, index) => (
             <div
               key={service.path || index} // Use a more stable key like path.
-              className="bg-white rounded-xl shadow-sm border border-border overflow-hidden hover:shadow-md transition-shadow duration-300 cursor-pointer"
-              // 5. Update the main div's onClick to use the new internal handler.
-              onClick={() => handleNavigation(service)}
+              className="relative bg-white rounded-xl shadow-sm border border-border overflow-hidden hover:shadow-md transition-shadow duration-300"
             >
               <div className="aspect-video relative overflow-hidden">
                 <Image
@@ -53,7 +37,7 @@ const RelatedServices = ({ relatedServices }) => {
               
               <div className="p-6">
                 <h3 className="text-xl font-heading font-bold text-text-primary mb-2">
-                  {service.title}
+                  <Link to={service.path} className="after:absolute after:inset-0">{service.title}</Link>
                 </h3>
                 <p className="text-text-secondary mb-4">
                   {service.description}
@@ -88,12 +72,8 @@ const RelatedServices = ({ relatedServices }) => {
                 <Button
                   variant="outline"
                   size="sm"
-                  onClick={(e) => {
-                    e.stopPropagation(); // This is still important to prevent double navigation.
-                    // 6. Update the button's onClick to use the new handler as well.
-                    handleNavigation(service);
-                  }}
-                  className="w-full"
+                  to={service.path}
+                  className="relative z-10 w-full"
                 >
                   Learn More
                 </Button>

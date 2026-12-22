@@ -1,5 +1,5 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import SEO from '../../components/SEO';
 import Header from '../../components/ui/Header';
 
@@ -334,9 +334,9 @@ const TermsOfService = () => {
             © {new Date().getFullYear()} Luna Graphics. All rights reserved.
           </p>
           <div className="mt-2 space-x-4 text-sm">
-            <button onClick={() => navigate('/')} className="hover:text-white transition-colors">Home</button>
+            <Link to="/" className="hover:text-white transition-colors">Home</Link>
             <span>|</span>
-            <button onClick={() => navigate('/privacy-policy')} className="hover:text-white transition-colors">Privacy Policy</button>
+            <Link to="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link>
           </div>
         </div>
       </footer>

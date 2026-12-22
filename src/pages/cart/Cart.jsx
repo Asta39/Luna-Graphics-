@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import emailjs from '@emailjs/browser';
 import SEO from '../../components/SEO';
@@ -232,9 +232,9 @@ const Cart = () => {
             <h1 className="text-3xl sm:text-4xl font-semibold text-gray-900">Your cart</h1>
             <p className="mt-1 text-gray-500">{items.length} {items.length === 1 ? 'product' : 'products'} · {formatPrice(total)}</p>
           </div>
-          <button onClick={() => navigate('/')} className="text-sm font-medium text-emerald-700 hover:text-emerald-800 whitespace-nowrap">
+          <Link to="/" className="text-sm font-medium text-emerald-700 hover:text-emerald-800 whitespace-nowrap">
             Keep shopping
-          </button>
+          </Link>
         </div>
 
         <div className="mt-8 grid lg:grid-cols-[1fr_380px] gap-8 items-start">

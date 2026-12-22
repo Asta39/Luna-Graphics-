@@ -37,7 +37,7 @@ function outputPathFor(urlPath) {
   return path.join(BUILD_DIR, urlPath.replace(/^\//, ''), 'index.html');
 }
 
-async function renderUrl(browser, urlPath) {
+async function renderUrl(browser, urlPath, shellHtml) {
   const page = await browser.newPage();
   try {
     await page.setViewport({ width: 1366, height: 900, deviceScaleFactor: 1 });
@@ -51,13 +51,24 @@ async function renderUrl(browser, urlPath) {
     });
     // Network idle can fire before react-helmet writes the page's own title and canonical
     await page.waitForFunction((route) => {
-      const canonical = document.querySelector('link[rel="canonical"][data-rh]');
+      const canonical = document.querySelector('link[rel="canonical"]');
       if (!canonical) return false;
       const canonicalPath = new URL(canonical.href).pathname.replace(/\/$/, '') || '/';
       return canonicalPath === (route.replace(/\/$/, '') || '/');
     }, { timeout: 10000 }, urlPath).catch(() => {
       console.warn(`⚠️ Canonical never matched ${urlPath}; saving anyway`);
     });
+
+    // Mark this page's own tags so the live app swaps them out instead of adding a second set
+    await page.evaluate((shell) => {
+      const selector = 'title, meta, link[rel="canonical"]';
+      const shellDoc = new DOMParser().parseFromString(shell, 'text/html');
+      const shellTags = new Set([...shellDoc.head.querySelectorAll(selector)].map(tag => tag.outerHTML));
+      document.head.querySelectorAll('[data-seo-default]').forEach(tag => tag.remove());
+      document.head.querySelectorAll(selector).forEach(tag => {
+        if (!shellTags.has(tag.outerHTML)) tag.setAttribute('data-seo-default', '');
+      });
+    }, shellHtml);
 
     const html = await page.content();
     const outputPath = outputPathFor(urlPath);
@@ -73,12 +84,12 @@ async function renderUrl(browser, urlPath) {
   }
 }
 
-async function renderInBatches(browser, urls) {
+async function renderInBatches(browser, urls, shellHtml) {
   const results = [];
   for (let i = 0; i < urls.length; i += CONCURRENCY) {
     const chunk = urls.slice(i, i + CONCURRENCY);
     console.log(`\n📦 Rendering ${i + 1}-${Math.min(i + chunk.length, urls.length)} of ${urls.length}`);
-    const chunkResults = await Promise.all(chunk.map(url => renderUrl(browser, url)));
+    const chunkResults = await Promise.all(chunk.map(url => renderUrl(browser, url, shellHtml)));
     results.push(...chunkResults);
   }
   return results;
@@ -96,7 +107,7 @@ async function main() {
     fs.copyFileSync(path.join(BUILD_DIR, 'index.html'), shellPath);
   }
   const pristineIndexHtml = fs.readFileSync(shellPath, 'utf8');
-  if (pristineIndexHtml.includes('data-rh=')) {
+  if (pristineIndexHtml.includes('rel="canonical"')) {
     throw new Error('build/index.html is already prerendered. Run `npm run build:vite` first.');
   }
 
@@ -129,7 +140,7 @@ async function main() {
       throw new Error(`Puppeteer failed to launch Chrome: ${err.message}\nRun: npm run puppeteer:install`);
     }
 
-    const results = await renderInBatches(browser, urls);
+    const results = await renderInBatches(browser, urls, pristineIndexHtml);
     const failed = results.filter(result => !result.ok);
     const criticalFailed = failed.filter(result => CRITICAL_URLS.has(result.url));
 

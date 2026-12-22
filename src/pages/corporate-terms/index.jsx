@@ -1,5 +1,5 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import SEO from '../../components/SEO';
 import Header from '../../components/ui/Header';
 
@@ -41,7 +41,7 @@ const CorporateTerms = () => {
 
           <div className="bg-green-50 border-l-4 border-green-500 p-4 mb-8">
             <p className="text-sm text-green-800">
-              <strong>Note:</strong> These Corporate Terms supplement our general <button onClick={() => navigate('/terms-of-service')} className="underline hover:text-green-900">Terms of Service</button> and <button onClick={() => navigate('/privacy-policy')} className="underline hover:text-green-900">Privacy Policy</button>. In case of conflict, these Corporate Terms prevail for business clients.
+              <strong>Note:</strong> These Corporate Terms supplement our general <Link to="/terms-of-service" className="underline hover:text-green-900">Terms of Service</Link> and <Link to="/privacy-policy" className="underline hover:text-green-900">Privacy Policy</Link>. In case of conflict, these Corporate Terms prevail for business clients.
             </p>
           </div>
 
@@ -452,11 +452,11 @@ const CorporateTerms = () => {
             © {new Date().getFullYear()} Luna Graphics. All rights reserved.
           </p>
           <div className="mt-2 space-x-4 text-sm">
-            <button onClick={() => navigate('/privacy-policy')} className="hover:text-white transition-colors">Privacy Policy</button>
+            <Link to="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link>
             <span>|</span>
-            <button onClick={() => navigate('/terms-of-service')} className="hover:text-white transition-colors">Terms of Service</button>
+            <Link to="/terms-of-service" className="hover:text-white transition-colors">Terms of Service</Link>
             <span>|</span>
-            <button onClick={() => navigate('/corporate-terms')} className="hover:text-white transition-colors">Corporate Terms</button>
+            <Link to="/corporate-terms" className="hover:text-white transition-colors">Corporate Terms</Link>
           </div>
         </div>
       </footer>
