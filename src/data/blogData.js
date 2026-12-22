@@ -28385,31 +28385,32 @@ ${createTable(
 <p>The most versatile exhibition display. Compact for transport and quick to set up, 85cm or 100cm wide and 2m high. KES 11,500 complete with stand, print and carry bag. Ideal for product information, brand messaging, and directional signage at any exhibition.</p>
 
 <h3>Teardrop & Feather Flags</h3>
-<p>Teardrop and feather flags create vertical movement that catches the eye at outdoor events and busy trade show floors. Available in 3m, 4m, and 5m heights. Popular for outdoor expos, brand activations, and roadside marketing. From KES 6,000 complete with base and ground spike.</p>
+<p>Teardrop and feather flags create vertical movement that catches the eye at outdoor events and busy trade show floors. Popular for outdoor expos, brand activations, and roadside marketing. <a href="/shop/product/teardrop-banner-3-5" style="color:#2563eb;text-decoration:underline;">Teardrop banners</a> cost KES 10,000 at 3.5m and KES 12,500 at 4.5m. <a href="/shop/product/feather-banner-3m" style="color:#2563eb;text-decoration:underline;">Feather banners</a> cost KES 11,000 at 3m and KES 15,000 at 4m.</p>
 
 <h3>X-Banners and L-Banners</h3>
-<p>Cost-effective display stands for indoor use. The X-banner stand uses fibre poles and is the most affordable option at KES 2,000–2,500 complete. L-banners offer a cleaner profile at KES 2,500–3,500.</p>
+<p>Cost-effective display stands for indoor use. The <a href="/shop/product/x-banner-stand" style="color:#2563eb;text-decoration:underline;">X-banner stand</a> uses fibre poles and is the most affordable option, at KES 6,500 with the banner and a carry bag. L-banners offer a cleaner profile. Ask us for a price.</p>
 
 <h3>Pop-Up Display Stands</h3>
-<p>Pop-up fabric or PVC displays create a full backdrop wall at your exhibition booth. Available in 2m, 3m, and 4m widths with seamless printed graphics. Professional and quick to assemble without tools. From KES 18,000 for a 2m pop-up system.</p>
+<p>Pop-up displays hold a printed fabric graphic on a folding aluminium frame, and you can set one up without tools. A <a href="/shop/product/pop-up-banner-1-6" style="color:#2563eb;text-decoration:underline;">1.6m × 0.72m pop-up banner</a> costs KES 22,000 and a <a href="/shop/product/pop-up-banner-2m" style="color:#2563eb;text-decoration:underline;">2m × 1m pop-up banner</a> costs KES 25,000. For a full backdrop wall, a <a href="/shop/product/pop-up-backdrop-3x3" style="color:#2563eb;text-decoration:underline;">2.25m × 2.25m media banner</a> costs KES 44,000 and a <a href="/shop/product/media-banner-3x2-25" style="color:#2563eb;text-decoration:underline;">3m × 2.25m media banner</a> costs KES 65,000.</p>
 
 <h3>Fabric Tension Displays (SEG Systems)</h3>
-<p>Silicone Edge Graphic (SEG) fabric displays are the premium choice for modern exhibition stands. The fabric stretches over a lightweight aluminium frame for a seamless, wrinkle-free display that looks exceptional. Popular with banks, telecoms, and premium brands at Kenya's top exhibitions.</p>
+<p>Silicone Edge Graphic (SEG) fabric displays are the premium choice for modern exhibition stands. The fabric stretches over a lightweight aluminium frame for a seamless, wrinkle-free display that looks exceptional. Popular with banks, telecoms, and premium brands at Kenya's top exhibitions. We quote SEG displays by size. A simpler choice is a <a href="/shop/product/fabric-backdrop" style="color:#2563eb;text-decoration:underline;">tension fabric backdrop</a>, at KES 28,000 for 8×8ft or KES 35,000 for 10×8ft.</p>
 
 <h3>Exhibition Booth Branding</h3>
 <p>We produce all the print elements for a complete exhibition booth: backdrop, counter fascia graphics, table throws, product display panels, ceiling hang banners, floor graphics, and branded giveaways. We can quote the entire booth print package at once for consistency and cost efficiency.</p>
 
 <h3>Gazebos & Branded Tents</h3>
-<p>3×3m and 3×6m branded gazebos for outdoor events and field marketing. Full-colour printing on the canopy, valance, and side walls. From KES 25,000 for a branded 3×3m pop-up gazebo.</p>
+<p>Branded gazebos for outdoor events and field marketing, with one full printed wall and two half walls. A <a href="/shop/product/gazebo-2x2" style="color:#2563eb;text-decoration:underline;">2×2m gazebo</a> costs KES 99,000 and a <a href="/shop/product/gazebo-3x3" style="color:#2563eb;text-decoration:underline;">3×3m gazebo</a> costs KES 130,000. Ask us for a price on 3×6m.</p>
 
-<h2>Exhibition Display Packages</h2>
+<h2>What a Full Booth Costs</h2>
+<p>These totals add up the prices of the single items in our shop. We quote the items marked with a plus once we know your sizes and quantities.</p>
 ${createTable(
-  ['Package', 'Contents', 'Price (KES)'],
+  ['Booth', 'Contents', 'Price (KES)'],
   [
-    ['Starter Booth', '2× Roll-up banners + table throw', 'From 12,000'],
-    ['Standard Booth', '1× Pop-up 2m + 2× Roll-up + counter graphic', 'From 28,000'],
-    ['Premium Booth', 'Full SEG backdrop + counter + 4× flags + giveaways', 'From 65,000'],
-    ['Outdoor Event', 'Branded gazebo + 4× feather flags + 2× roll-up', 'From 40,000']
+    ['Starter Booth', '2× Roll-up banners + table throw', '23,000 + table throw'],
+    ['Standard Booth', '1× Pop-up banner 2m × 1m + 2× Roll-up + counter graphic', '48,000 + counter graphic'],
+    ['Premium Booth', 'Full SEG backdrop + counter + 4× flags + giveaways', 'By quote'],
+    ['Outdoor Event', '2×2m branded gazebo + 4× 3m feather banners + 2× roll-up', '166,000']
   ]
 )}
 
@@ -28444,11 +28445,11 @@ ${createTable(
     tags: ["Exhibition Display Nairobi", "Trade Show Banners Kenya", "Feather Flags Nairobi", "Pop-Up Stand Kenya", "Exhibition Branding Nairobi", "Teardrop Flags Kenya", "Booth Branding Nairobi"],
     featuredImage: "/assets/exhibition.webp",
     publishedAt: "2024-06-20T09:00:00Z",
-    updatedAt: "2024-06-20T09:00:00Z",
+    updatedAt: "2026-12-23T09:00:00Z",
     readTime: 8,
     featured: false,
     metaTitle: "Exhibition Display Solutions Nairobi: Banners, Flags & Booth Branding | Luna Graphics",
-    metaDescription: "Complete exhibition display solutions in Nairobi. Pull-up banners at KES 11,500, teardrop flags from KES 6,000, pop-up stands from KES 18,000. Trade show printing specialists in Nairobi CBD."
+    metaDescription: "Complete exhibition display solutions in Nairobi. Pull-up banners at KES 11,500, teardrop flags from KES 10,000, pop-up banners from KES 22,000."
   }
 
 
