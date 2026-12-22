@@ -1465,7 +1465,7 @@ export const services =
     path: "/services/uv-printing",
     title: "UV Printing Nairobi",
     category: "Specialty Printing",
-    description: "UV flatbed printing in Nairobi — direct printing on acrylic, glass, wood, metal, leather, and rigid substrates. Scratch-resistant, vibrant, no plate costs. Same-day available. Luna Graphics Nairobi.trate compatibility.",
+    description: "UV flatbed printing in Nairobi — direct printing on acrylic, glass, wood, metal, leather, and rigid substrates. Scratch-resistant, vibrant, no plate costs. Same-day available. Luna Graphics Nairobi.",
     detailedDescription: `Our UV printing services showcase cutting-edge technology that delivers superior print quality on an extensive range of materials. Unlike traditional printing methods, UV printing cures ink instantly using ultraviolet light, resulting in scratch-resistant, waterproof, and fade-resistant prints.\n\nWe specialize in direct-to-substrate printing on glass, metal, wood, acrylic, ceramics, and various rigid materials. This technology opens up unlimited creative possibilities for promotional items, signage, decorative panels, and custom applications that traditional printing cannot achieve.\n\nOur UV printing process is environmentally friendly, using eco-solvent inks with no volatile organic compounds (VOCs), making it safe for indoor applications and reducing environmental impact while maintaining exceptional print quality and durability.`,
     heroImage: uvHeroImage,
     startingPrice: 800,

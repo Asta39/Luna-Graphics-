@@ -173,6 +173,13 @@
 
   p { text-wrap: pretty; }
 
+  /* The Astryx base styles give headings and paragraphs their own dark text
+     colour, so they stopped picking up the white of a dark section around them. */
+  :where(.text-white, .text-primary-foreground, [class^="text-white/"], [class*=" text-white/"])
+    :where(h1, h2, h3, h4, h5, h6, p) {
+    color: inherit;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       animation-duration: 0.01ms !important;
