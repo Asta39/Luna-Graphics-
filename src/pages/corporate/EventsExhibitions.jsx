@@ -93,7 +93,7 @@ const EventsExhibitions = () => {
         "name": "How much does exhibition printing cost in Kenya?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Exhibition printing costs vary by product: roll-up banners at KES 11,500 with the stand, pop-up displays from KES 15,000, tension fabric backdrops from KES 8,000 per sqm, and shell scheme graphics from KES 1,200 per panel. Contact Luna Graphics for a detailed quote based on your specific event requirements."
+          "text": "Exhibition printing costs vary by product: roll-up banners at KES 11,500 with the stand, pop-up displays from KES 22,000, tension fabric backdrops from KES 8,000 per sqm, and shell scheme graphics from KES 1,200 per panel. Contact Luna Graphics for a detailed quote based on your specific event requirements."
         }
       }
     ]
