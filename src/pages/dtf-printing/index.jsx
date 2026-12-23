@@ -28,7 +28,7 @@ const DTFPrintingPage = () => {
   if (!pageData) return null;
 
   const pageTitle = 'DTF Printing in Nairobi: No Minimum, Same Day | Luna Graphics';
-  const pageDescription = `DTF printing in Nairobi CBD from KES ${pageData.startingPrice} a print. No minimum order, same day for small orders. Bring your own garments or let us supply them.`;
+  const pageDescription = `DTF printing in Nairobi CBD at KES 300 a print or KES 500 a metre. No minimum order, and small orders can be ready the same day.`;
   const pageUrl = `https://lunagraphics.co.ke${pageData.path}`;
 
   const structuredData = {
