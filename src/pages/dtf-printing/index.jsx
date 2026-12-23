@@ -9,9 +9,17 @@ import SampleGallery from '../../components/services/SampleGallery';
 import PricingTable from '../../components/services/PricingTable';
 import RelatedServices from '../../components/services/RelatedServices';
 import RelatedBlogPosts from '../../components/services/RelatedBlogPosts';
+import ServiceFaq from '../../components/services/ServiceFaq';
 import ContactForm from '../../components/services/ContactForm';
 import Breadcrumb from '../../components/services/Breadcrumb';
 import logoImage from '../../assets/luna-logo2.png';
+
+const ORDER_STEPS = [
+  { title: 'Send your design', text: 'WhatsApp us your file, the quantity, the print size and the type of garment. A PNG with a transparent background works best.' },
+  { title: 'Confirm the price', text: 'We check the file, then send you the price and the time it will be ready.' },
+  { title: 'Drop off your garments', text: 'Bring them to our shop, or ask us to supply them.' },
+  { title: 'Collect your prints', text: 'Pick up from Matumbo House, Kweria Road, off Kirinyaga Road near Khoja stage. We also deliver in Nairobi.' }
+];
 
 const DTFPrintingPage = () => {
   const navigate = useNavigate();
@@ -19,8 +27,8 @@ const DTFPrintingPage = () => {
 
   if (!pageData) return null;
 
-  const pageTitle = `DTF Printing in Nairobi | Direct to Film Printing | Luna Graphics`;
-  const pageDescription = pageData.description;
+  const pageTitle = 'DTF Printing in Nairobi: No Minimum, Same Day | Luna Graphics';
+  const pageDescription = `DTF printing in Nairobi CBD from KES ${pageData.startingPrice} a print. No minimum order, same day for small orders. Bring your own garments or let us supply them.`;
   const pageUrl = `https://lunagraphics.co.ke${pageData.path}`;
 
   const structuredData = {
@@ -33,7 +41,7 @@ const DTFPrintingPage = () => {
       "name": "Luna Graphics",
       "telephone": "+254-791-159-618",
       "email": "info@lunagraphics.co.ke",
-      "address": { "@type": "PostalAddress", "addressLocality": "Nairobi", "addressCountry": "KE" },
+      "address": { "@type": "PostalAddress", "streetAddress": "Matumbo House, Kweria Road", "addressLocality": "Nairobi", "addressCountry": "KE" },
       "url": "https://lunagraphics.co.ke"
     },
     "areaServed": { "@type": "City", "name": "Nairobi", "containedInPlace": { "@type": "Country", "name": "Kenya" } },
@@ -97,10 +105,25 @@ const DTFPrintingPage = () => {
       <main className="pt-16">
         <Breadcrumb items={breadcrumbItems} />
         <ServiceHero service={pageData} onGetQuote={handleGetQuote} onWhatsAppChat={handleWhatsAppChat} />
+        <PricingTable pricingPackages={pageData.pricing} />
+        <section className="bg-background pt-16">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="text-3xl font-heading font-bold text-primary mb-8">How to order DTF prints</h2>
+            <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {ORDER_STEPS.map((step, index) => (
+                <li key={step.title} className="bg-white rounded-lg p-6 border border-border">
+                  <span className="text-sm font-semibold text-accent">Step {index + 1}</span>
+                  <h3 className="text-lg font-semibold text-text-primary mt-1 mb-2">{step.title}</h3>
+                  <p className="text-sm text-text-secondary">{step.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
         <ServiceDetails service={pageData} />
+        <ServiceFaq title="DTF printing questions" faqs={pageData.faqs} />
         <EquipmentShowcase equipment={pageData.equipment} />
         <SampleGallery samples={pageData.gallery} />
-        <PricingTable pricingPackages={pageData.pricing} />
         <RelatedServices relatedServices={pageData.related} />
         <RelatedBlogPosts posts={pageData.relatedBlogPosts} />
         <ContactForm serviceName={pageData.title} />
