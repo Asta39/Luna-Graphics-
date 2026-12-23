@@ -1419,7 +1419,7 @@ export const services =
     faqs: [
       {
         question: "How much does t-shirt printing cost in Nairobi?",
-        answer: "T-shirt printing prices in Nairobi start from KES 350 per shirt for bulk screen printing orders of 50+. DTF and sublimation printing for smaller quantities start from KES 600 per shirt. Prices include printing — shirts supplied separately or by Luna Graphics. Contact us for a bulk quote."
+        answer: "T-shirt printing prices in Nairobi start from KES 350 per shirt for bulk screen printing orders of 50+. DTF printing costs KES 300 a print or KES 500 a metre, with no minimum order. Sublimation printing for smaller quantities starts from KES 600 per shirt. Prices include printing — shirts supplied separately or by Luna Graphics. Contact us for a bulk quote."
       },
       {
         question: "What is the minimum order for t-shirt printing in Nairobi?",
@@ -1746,12 +1746,12 @@ export const services =
   "dtf-printing": {
     id: 8,
     path: "/services/dtf-printing",
-    title: "DTF Printing Nairobi",
+    title: "DTF Printing in Nairobi",
     category: "Garment & Textile Printing",
-    description: "Professional Direct to Film (DTF) printing in Nairobi for vivid, durable transfers on any fabric. No minimum order, full-colour prints on cotton, polyester, and blended garments.",
-    detailedDescription: `DTF (Direct to Film) printing is the most versatile garment decoration technology available today. Unlike screen printing which requires separate setups per colour, DTF produces full-colour photographic prints in a single pass — making it ideal for short runs, complex designs, and on-demand printing.\n\nOur DTF process uses high-quality PET film, CMYK + white inks, and hot-melt adhesive powder to create transfers that bond permanently to virtually any fabric. The result is a soft, flexible print that won't crack, peel, or fade after washing.\n\nWe serve corporate clients needing branded uniforms, event organisers printing team shirts, political campaigns printing supporter merchandise, and retailers offering custom apparel — all with no minimum order and same-day turnaround for small quantities.`,
+    description: "Full-colour DTF prints on T-shirts, hoodies, caps and bags, from one piece. Small orders can be ready the same day at our shop on Kweria Road, Nairobi CBD.",
+    detailedDescription: `DTF stands for Direct to Film. We print your design in full colour on a film, add an adhesive powder, then heat-press it onto the fabric. There are no screens to set up, so one shirt needs no more preparation than a hundred.\n\nIt works on cotton, polyester, blends, nylon, denim and canvas, on light and dark colours, because we print a layer of white ink under the design. Photos, gradients and small text all print in one go.\n\nPeople order DTF prints from us for staff uniforms, event and campaign T-shirts, sports kits, school wear, caps and tote bags. Bring your own garments, or ask us to supply them.`,
     heroImage: dtfHeroImage,
-    startingPrice: 150,
+    startingPrice: 300,
     turnaround: "Same day – 24 hours",
     minimumOrder: "No minimum",
     keyFeatures: [
@@ -1794,21 +1794,38 @@ export const services =
       { image: tShirtGalleryArt, title: "Custom Fashion Pieces", description: "Artistic and photographic prints on garments" }
     ],
     pricing: [
-      { name: "Single Transfer", description: "One-off custom transfer, A4 size", price: 150, unit: "per transfer" },
-      { name: "Small Batch (5–20 pcs)", description: "Full-colour transfers, any size up to A3", price: 120, unit: "per transfer" },
-      { name: "Medium Batch (21–100 pcs)", description: "Bulk rate with faster turnaround", price: 90, unit: "per transfer" },
-      { name: "Large Batch (100+ pcs)", description: "Volume pricing for campaigns and corporate orders", price: 70, unit: "per transfer" }
+      { name: "Per Print", description: "One full-colour print, with no minimum order", price: 300, unit: "print", turnaround: "Same day – 24 hours" },
+      { name: "Per Metre", description: "Several designs side by side on one length of our 60cm-wide film", price: 500, unit: "metre", turnaround: "Same day – 24 hours" }
     ],
     faqs: [
-      { question: "What is the difference between DTF printing and screen printing?", answer: "DTF printing requires no screens or setup, supports unlimited colours, and is cost-effective for small quantities. Screen printing has lower per-unit cost for very large runs (500+ pieces) but requires setup fees per colour. DTF is better for detailed, photographic designs and short runs." },
-      { question: "Do I need to bring my own garments?", answer: "Yes, you can bring your own garments, or we can source quality blanks for you at competitive prices. We print on most fabric types." },
-      { question: "How long do DTF prints last?", answer: "Our DTF transfers are rated for 50+ machine washes at 40°C without cracking, peeling, or significant fading — when cared for according to our guidelines." },
-      { question: "Can you print small quantities like 1–5 shirts?", answer: "Yes. DTF has no minimum order, so you can order a single custom transfer. This makes it perfect for samples, prototypes, or personal gifts." }
+      { question: "How much does DTF printing cost in Nairobi?", answer: "DTF printing costs KES 300 a print or KES 500 a metre. The metre price suits several small designs or repeats of one logo, because we print them side by side on 60cm-wide film. Garments are separate, whether you bring them or we supply them." },
+      { question: "Is there a minimum order?", answer: "No. You can order a single print, which makes DTF a good way to test a design, make a gift or replace one uniform." },
+      { question: "How fast can I get my prints?", answer: "Small orders can be ready the same day, and most orders within 24 hours. Tell us your deadline when you send the design." },
+      { question: "Do I need to bring my own garments?", answer: "You can bring your own, or we can source blanks for you. We print on most fabrics, so ask us first if yours is waterproof or has a coating." },
+      { question: "What file should I send?", answer: "A PNG with a transparent background works best. Send it at the size you want it printed, up to A3 (297mm × 420mm), together with the quantity and the type of garment." },
+      { question: "How long do DTF prints last?", answer: "Our DTF transfers are rated for more than 50 machine washes at 40°C when you follow the care instructions." },
+      { question: "Is DTF better than screen printing?", answer: "For small quantities, photos and designs with many colours, yes, because there are no screens to pay for. For large runs of a simple design, screen printing usually costs less per shirt." }
     ],
     related: [
       { key: "t-shirt-printing", title: "T-Shirt & Garment Printing", path: "/services/t-shirt-printing", image: tShirtHeroImage, description: "Full garment printing including sublimation and screen printing" },
       { key: "large-format", title: "Large Format Printing", path: "/services/large-format", image: relatedLargeFormatImg, description: "Banners, posters, and event backdrops" },
       { key: "uv-printing", title: "UV Printing", path: "/services/uv-printing", image: relatedUvPrintingImg, description: "Direct printing on rigid materials" }
+    ],
+    relatedBlogPosts: [
+      {
+        slug: "dtf-printing-nairobi-guide",
+        title: "DTF Printing in Nairobi: The Complete Guide to Direct to Film Printing",
+        excerpt: "How DTF works, what fabrics it suits, and how it compares to screen printing.",
+        category: "Printing Tips",
+        image: "/assets/dtf-printer.webp"
+      },
+      {
+        slug: "sublimation-printing-nairobi-guide",
+        title: "Sublimation Printing in Nairobi: Mugs, Jerseys & Corporate Gifts",
+        excerpt: "Dye sublimation explained: fabrics, hard goods, prices, and when to use it.",
+        category: "Printing Tips",
+        image: "/assets/heatpress.webp"
+      }
     ]
   },
 

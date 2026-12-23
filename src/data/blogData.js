@@ -28058,7 +28058,7 @@ ${createTable(
     ['Best For', 'Short runs, complex designs', 'Large runs, simple designs', 'Sportswear, all-over prints'],
     ['Wash Durability', '50+ washes', '100+ washes', 'Permanent'],
     ['Print Feel', 'Slightly raised, soft', 'Flat, embedded', 'Smooth, part of fabric'],
-    ['Price per piece (50 pcs)', 'KES 120–150', 'KES 80–100', 'KES 400–800']
+    ['Price', 'KES 300 a print or KES 500 a metre', 'KES 80–100 per piece (50 pcs)', 'KES 400–800 per piece (50 pcs)']
   ]
 )}
 
@@ -28075,19 +28075,16 @@ ${createTable(
 </ul>
 <p>The only fabrics DTF does NOT work well on are heat-sensitive materials like nylon at very high temperatures, and waterproof/treated fabrics that prevent adhesion.</p>
 
-<h2>DTF Printing Prices in Nairobi (2024)</h2>
-<p>At Luna Graphics, our DTF pricing is transparent and competitive:</p>
+<h2>DTF Printing Prices in Nairobi</h2>
+<p>DTF printing at Luna Graphics costs <strong>KES 300 a print</strong> or <strong>KES 500 a metre</strong>, with no minimum order.</p>
 ${createTable(
-  ['Quantity', 'Transfer Size', 'Price per Transfer'],
+  ['How you order', 'Price', 'Best for'],
   [
-    ['1–4 pieces', 'Up to A4', 'KES 200 each'],
-    ['5–20 pieces', 'Up to A4', 'KES 150 each'],
-    ['21–100 pieces', 'Up to A4', 'KES 120 each'],
-    ['100+ pieces', 'Up to A4', 'KES 90 each'],
-    ['A3 size', 'Any quantity', 'Add KES 50 per transfer']
+    ['Per print', 'KES 300', 'One design on one garment'],
+    ['Per metre', 'KES 500', 'Several small designs, or repeats of one logo, side by side on 60cm-wide film']
   ]
 )}
-<p><em>Prices above are for the DTF transfer only. Garments supplied separately or sourced from us at cost price.</em></p>
+<p><em>These prices are for the print only. Bring your own garments, or we can source them for you at cost price.</em></p>
 
 <h2>Common DTF Applications We Handle in Nairobi</h2>
 <p><strong>Corporate branded T-shirts:</strong> Company logos, staff names, and department branding on any quantity of polo shirts or T-shirts — popular with NGOs, government agencies, and private companies.</p>
@@ -28117,11 +28114,11 @@ ${createTable(
     tags: ["DTF Printing Nairobi", "Direct to Film Kenya", "T-shirt Printing Nairobi", "Garment Printing Kenya", "Custom T-shirts Nairobi", "DTF vs Screen Printing"],
     featuredImage: "/assets/dtf-printer.webp",
     publishedAt: "2024-06-01T09:00:00Z",
-    updatedAt: "2024-06-01T09:00:00Z",
+    updatedAt: "2026-12-23T09:00:00Z",
     readTime: 8,
     featured: true,
     metaTitle: "DTF Printing Nairobi: Complete Guide to Direct to Film Printing | Luna Graphics",
-    metaDescription: "Everything about DTF printing in Nairobi — how it works, prices, fabric compatibility, and how it compares to screen printing. No minimum order. Same-day available."
+    metaDescription: "DTF printing in Nairobi costs KES 300 a print or KES 500 a metre. How it works, which fabrics it suits, and how it compares to screen printing."
   },
 
   {
